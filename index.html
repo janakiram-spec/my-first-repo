@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <title>UrbanFit Companion</title>
+</head>
+<body>
+  <div id="app">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">UF</div>
+        <div>
+          <h1>UrbanFit</h1>
+          <div class="conn-pill" id="connPill">
+            <span class="dot" id="connDot"></span>
+            <span id="connText">Disconnected</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="chip-btn" id="demoToggleBtn" type="button">Demo Mode</button>
+        <button class="primary-btn small" id="headerConnectBtn" type="button">Connect</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="content">
+      <!-- TAB 1: DASHBOARD -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <!-- Steps Ring Card -->
+        <div class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="eyebrow">DAILY ACTIVITY</span>
+              <h2 id="todayDateLabel">Today</h2>
+            </div>
+            <button class="ghost-btn" id="editGoalBtn" type="button">Goal: <span id="goalLabel">8,000</span></button>
+          </div>
+
+          <div class="ring-layout">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 180 180" class="progress-ring">
+                <circle class="ring-bg" cx="90" cy="90" r="74"></circle>
+                <circle class="ring-fill" id="stepsRingFill" cx="90" cy="90" r="74"></circle>
+              </svg>
+              <div class="ring-center">
+                <div class="steps-value" id="stepsValue">0</div>
+                <div class="steps-sub">STEPS</div>
+                <div class="steps-pct" id="stepsPct">0%</div>
+              </div>
+            </div>
+
+            <div class="hero-bars">
+              <div class="bar-item">
+                <div class="bar-header">
+                  <span>Active Calories</span>
+                  <strong id="kcalValue">0 kcal</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill orange" id="kcalBar"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-header">
+                  <span>Distance</span>
+                  <strong id="distValue">0.00 km</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill cyan" id="distBar"></div></div>
+              </div>
+              <div class="bar-item">
+                <div class="bar-header">
+                  <span>Active Minutes</span>
+                  <strong id="activeMinValue">0 min</strong>
+                </div>
+                <div class="bar-track"><div class="bar-fill emerald" id="activeMinBar"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Heart Rate Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">HEART RATE MONITOR</span>
+              <div class="hr-row">
+                <span class="hr-value" id="hrValue">--</span>
+                <span class="hr-unit">BPM</span>
+                <span class="zone-badge" id="hrZoneBadge">Idle</span>
+              </div>
+            </div>
+            <div class="hr-meta">
+              <div>Min: <strong id="hrMin">--</strong></div>
+              <div>Max: <strong id="hrMax">--</strong></div>
+            </div>
+          </div>
+          <canvas id="hrChart" height="96"></canvas>
+        </div>
+
+        <!-- 4 Metric Mini-Grid -->
+        <div class="grid-2">
+          <div class="card mini-card">
+            <span class="eyebrow">BLOOD OXYGEN</span>
+            <div class="mini-val" id="spo2Value">--%</div>
+            <div class="mini-sub">SpO2 Estimate</div>
+          </div>
+          <div class="card mini-card">
+            <span class="eyebrow">RESTING HR</span>
+            <div class="mini-val" id="rhrValue">-- bpm</div>
+            <div class="mini-sub">Baseline Avg</div>
+          </div>
+          <div class="card mini-card">
+            <span class="eyebrow">WATCH BATTERY</span>
+            <div class="mini-val" id="batteryValue">--%</div>
+            <div class="mini-sub" id="batterySub">Not Connected</div>
+          </div>
+          <div class="card mini-card">
+            <span class="eyebrow">BLE ENGINE</span>
+            <div class="mini-val small-val" id="engineValue">Detecting...</div>
+            <div class="mini-sub" id="protocolSub">Ready to scan</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WORKOUT -->
+      <section class="tab-panel" id="tab-workout">
+        <div class="card">
+          <span class="eyebrow">SELECT ACTIVITY</span>
+          <div class="activity-pills" id="activityPills">
+            <button class="pill active" data-type="Walking" type="button">Walking</button>
+            <button class="pill" data-type="Running" type="button">Running</button>
+            <button class="pill" data-type="Cycling" type="button">Cycling</button>
+            <button class="pill" data-type="HIIT / Gym" type="button">HIIT / Gym</button>
+          </div>
+
+          <div class="timer-box">
+            <div class="timer-label" id="workoutStatusLabel">Ready to start</div>
+            <div class="timer-readout" id="workoutTimer">00:00:00</div>
+          </div>
+
+          <div class="workout-metrics">
+            <div class="wm-cell">
+              <span class="wm-label">Live BPM</span>
+              <strong id="wkBpm">--</strong>
+            </div>
+            <div class="wm-cell">
+              <span class="wm-label">Avg BPM</span>
+              <strong id="wkAvgBpm">--</strong>
+            </div>
+            <div class="wm-cell">
+              <span class="wm-label">Steps</span>
+              <strong id="wkSteps">0</strong>
+            </div>
+            <div class="wm-cell">
+              <span class="wm-label">Calories</span>
+              <strong id="wkKcal">0 kcal</strong>
+            </div>
+            <div class="wm-cell">
+              <span class="wm-label">Distance</span>
+              <strong id="wkDist">0.00 km</strong>
+            </div>
+            <div class="wm-cell">
+              <span class="wm-label">Peak BPM</span>
+              <strong id="wkPeakBpm">--</strong>
+            </div>
+          </div>
+
+          <div class="workout-controls">
+            <button class="primary-btn full" id="wkStartBtn" type="button">Start Workout</button>
+            <div class="btn-row hidden" id="wkActiveControls">
+              <button class="secondary-btn" id="wkPauseBtn" type="button">Pause</button>
+              <button class="danger-btn" id="wkFinishBtn" type="button">Finish &amp; Save</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: HISTORY -->
+      <section class="tab-panel" id="tab-history">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">WORKOUT SUMMARY</span>
+              <h2>Saved Sessions</h2>
+            </div>
+            <button class="secondary-btn small" id="exportCsvBtn" type="button">Export CSV</button>
+          </div>
+          <div class="summary-strip">
+            <div><span class="wm-label">Sessions</span><strong id="histCount">0</strong></div>
+            <div><span class="wm-label">Total Min</span><strong id="histMins">0</strong></div>
+            <div><span class="wm-label">Total kcal</span><strong id="histKcal">0</strong></div>
+          </div>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <!-- TAB 4: BLE LAB (URBAN PRO NATIVE SCANNER & GATT INSPECTOR) -->
+      <section class="tab-panel" id="tab-ble">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">URBAN PRO NATIVE BLE</span>
+              <h2>Scanner &amp; Pairing</h2>
+            </div>
+            <span class="badge" id="bleModeBadge">Checking...</span>
+          </div>
+
+          <div class="ble-btn-row">
+            <button class="primary-btn" id="scanBleBtn" type="button">Scan Nearby</button>
+            <button class="secondary-btn" id="reconnectLastBtn" type="button">Reconnect Last</button>
+            <button class="danger-btn hidden" id="disconnectBleBtn" type="button">Disconnect</button>
+          </div>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="showUnnamedToggle" />
+            <span>Show unnamed BLE devices (useful if watch hides name)</span>
+          </label>
+
+          <div id="scanStatusText" class="muted-note">Tap "Scan Nearby" with your Urban Pro watch awake and unpaired from other apps.</div>
+
+          <!-- Discovered Devices List -->
+          <div id="deviceList" class="device-list"></div>
+        </div>
+
+        <!-- Discovered GATT Services & Characteristics -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">GATT SERVICES</span>
+              <h3>Urban Pro Profile</h3>
+            </div>
+            <button class="secondary-btn small" id="copyGattBtn" type="button">Copy Report</button>
+          </div>
+          <div id="gattTree" class="gatt-tree muted-note">Connect to your watch to inspect all standard and proprietary services.</div>
+        </div>
+
+        <!-- Hex Command Sender -->
+        <div class="card">
+          <span class="eyebrow">SEND HEX COMMAND</span>
+          <div class="form-grid">
+            <select id="writeCharSelect" class="input-field">
+              <option value="">Connect watch to load writable characteristics</option>
+            </select>
+            <div class="hex-row">
+              <input id="hexInput" class="input-field mono" type="text" placeholder="e.g. FE EA 01 00 05 01" />
+              <button class="primary-btn small" id="sendHexBtn" type="button">Send</button>
+            </div>
+            <div class="preset-row">
+              <button class="chip-btn preset-hex" data-hex="FE EA 20 01 01" type="button">Probe DaFit</button>
+              <button class="chip-btn preset-hex" data-hex="AB 00 04 FF 31 0A 01" type="button">Probe HR</button>
+              <button class="chip-btn preset-hex" data-hex="CD 00 06 12 01 00 01 01" type="button">Probe Steps</button>
+              <label class="inline-check"><input type="checkbox" id="writeNoRespToggle" checked /> No-Resp</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Hex Packet Console -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">LIVE PACKET CONSOLE</span>
+              <h3>Incoming Notifications</h3>
+            </div>
+            <button class="ghost-btn" id="clearLogBtn" type="button">Clear</button>
+          </div>
+          <div id="packetConsole" class="console-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="dashboard" type="button">
+        <span class="nav-ico">◎</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-btn" data-tab="workout" type="button">
+        <span class="nav-ico">⚡</span>
+        <span>Workout</span>
+      </button>
+      <button class="nav-btn" data-tab="history" type="button">
+        <span class="nav-ico">☰</span>
+        <span>History</span>
+      </button>
+      <button class="nav-btn" data-tab="ble" type="button">
+        <span class="nav-ico">ᛒ</span>
+        <span>BLE Lab</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

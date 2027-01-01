@@ -1,0 +1,18 @@
+{
+  "appId": "com.urbanfit.companion",
+  "appName": "UrbanFit Companion",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#090d16"
+  },
+  "plugins": {
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Scanning for Urban Pro Watch...",
+        "cancel": "Cancel",
+        "availableDevices": "Nearby Watches & BLE Devices",
+        "noDeviceFound": "No watch found. Keep screen awake and retry."
+      }
+    }
+  }
+}
